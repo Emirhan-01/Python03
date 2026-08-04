@@ -2,10 +2,10 @@ import random
 
 
 achievement = ['Crafting Genius', 'World Savior', 'Maste Explorer',
-			  'Collector Supreme', 'Untouchable', 'Boss Slayer',
-			  'Strategist', 'Unstoppable', 'Speed Runner', 'Survivor',
-			  'Treasure Hunter', 'First Steps', 'Sharp Mind'
-			  ]
+               'Collector Supreme', 'Untouchable', 'Boss Slayer',
+               'Strategist', 'Unstoppable', 'Speed Runner', 'Survivor',
+               'Treasure Hunter', 'First Steps', 'Sharp Mind']
+
 
 def gen_player_ach() -> set[str]:
     i = random.randint(1, len(achievement))
@@ -19,15 +19,17 @@ players: dict[str, set[str]] = {
     "Dylan": gen_player_ach(),
 }
 
-all_dist : set[str] = set.union(*players.values())
-common : set[str] = set.intersection(*players.values())
+all_dist: set[str] = set.union(*players.values())
+common: set[str] = set.intersection(*players.values())
+
 
 def has_ach(name: str) -> set[str]:
-    other_ach : set[str] = set()
+    other_ach: set[str] = set()
     for p_name, ach in players.items():
         if p_name != name:
             other_ach.update(ach)
     return players[name].difference(other_ach)
+
 
 def missing(name: str) -> set[str]:
     return all_dist.difference(players[name])
