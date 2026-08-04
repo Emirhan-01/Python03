@@ -1,0 +1,30 @@
+from sys import argv
+
+print("=== Player Score Analytics ===")
+
+no_zero = argv[1:]
+scores = []
+invalid_params = []
+
+
+for arg in no_zero:
+	try:
+		sc = int(arg)
+		scores.append(sc)
+	except:
+		invalid_params.append(arg)
+
+for invalid in invalid_params:
+	print(f"Invalid parameter: '{invalid}'")
+
+if len(scores) == 0:
+	print("No scores provided. Usage: python3 ft_score_analytics.py "
+	"<score1> <score2> ...")
+else:
+	print(f"Scores processed: {scores}")
+	print(f"Total players: {len(scores)}")
+	print(f"Total scores: {sum(scores)}")
+	print(f"Average score: {sum(scores) / len(scores)}")
+	print(f"High score: {max(scores)}")
+	print(f"Low score: {min(scores)}")
+	print(f"Score range: {max(scores) - min(scores)}")
