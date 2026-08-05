@@ -16,11 +16,11 @@ players: dict[str, set[str]] = {
     "Alice": gen_player_ach(),
     "Bob": gen_player_ach(),
     "Charlie": gen_player_ach(),
-    "Dylan": gen_player_ach(),
-}
+    "Dylan": gen_player_ach()}
 
 all_dist: set[str] = set.union(*players.values())
 common: set[str] = set.intersection(*players.values())
+player_names = list(players.keys())
 
 
 def has_ach(name: str) -> set[str]:
@@ -35,22 +35,23 @@ def missing(name: str) -> set[str]:
     return all_dist.difference(players[name])
 
 
-print("=== Achievement Tracker System ===\n")
+def printer(piece: int) -> None:
+    for _ in range(len(player_names)):
+        name = str(player_names[_])
+        if piece == 0:
+            print(f"Player {name}: {players[name]}")
+        elif piece == 1:
+            print(f"Only {name} has: {has_ach(name)}")
+        elif piece == 2:
+            print(f"{name} is missing: {missing(name)}")
 
-print(f"Player Alice: {players['Alice']}")
-print(f"Player Bob: {players['Bob']}")
-print(f"Player Charlie: {players['Charlie']}")
-print(f"Player Dylan: {players['Dylan']}\n")
 
-print(f"All distinct achievements: {all_dist}\n")
-print(f"Common achievements: {common}\n")
+if __name__ == "__main__":
+    print("=== Achievement Tracker System ===\n")
 
-print(f"Only Alice has: {has_ach('Alice')}")
-print(f"Only Bob has: {has_ach('Bob')}")
-print(f"Only Charlie has: {has_ach('Charlie')}")
-print(f"Only Dylan has: {has_ach('Dylan')}\n")
-
-print(f"Alice is missing: {missing('Alice')}")
-print(f"Bob is missing: {missing('Bob')}")
-print(f"Charlie is missing: {missing('Charlie')}")
-print(f"Dylan is missing: {missing('Dylan')}")
+    printer(0)
+    print(f"\nAll distinct achievements: {all_dist}\n")
+    print(f"Common achievements: {common}\n")
+    printer(1)
+    print("")
+    printer(2)
