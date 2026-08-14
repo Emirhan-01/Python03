@@ -32,17 +32,14 @@ if inventory:
         percentage = (qty / total_q) * 100
         print(f"Item {item} represents {percentage:.1f}%")
 
-    most_abundant = max(inventory, key=inventory.__getitem__)
-    least_abundant = min(inventory, key=inventory.__getitem__)
+    most_abu = max(inventory, key=inventory.__getitem__)
+    least_abu = min(inventory, key=inventory.__getitem__)
 
-    print(
-        f"Item most abundant: {most_abundant} "
-        f"with quantity {inventory[most_abundant]}"
-    )
-    print(
-        f"Item least abundant: {least_abundant} "
-        f"with quantity {inventory[least_abundant]}"
-    )
+    print(f"Item most abundant: {most_abu} "
+         f"with quantity {inventory[most_abu]}")
 
-    inventory["magic_item"] = 1
+    print(f"Item least abundant: {least_abu} "
+         f"with quantity {inventory[least_abu]}")
+
+    inventory["magic_cat"] = 1
     print(f"Updated inventory: {inventory}")
