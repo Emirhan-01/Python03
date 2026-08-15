@@ -29,7 +29,7 @@ def main() -> None:
 
     stream = gen_event()
 
-    for i in range(1000):
+    for i in range(1000000):
         player, action = next(stream)
         print(f"Event {i}: Player {player} did action {action}")
 

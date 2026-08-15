@@ -25,11 +25,11 @@ print(f"Got inventory: {inventory}")
 print(f"Item list: {list(inventory.keys())}")
 
 if inventory:
-    total_q = sum(inventory.values())
-    print(f"Total quantity of the {len(inventory)} items: {total_q}")
+    total_value = sum(inventory.values())
+    print(f"Total quantity of the {len(inventory)} items: {total_value}")
 
-    for item, qty in inventory.items():
-        percentage = (qty / total_q) * 100
+    for item, piece in inventory.items():
+        percentage = (piece / total_value) * 100
         print(f"Item {item} represents {percentage:.1f}%")
 
     most_abu = max(inventory, key=inventory.__getitem__)
@@ -41,5 +41,5 @@ if inventory:
     print(f"Item least abundant: {least_abu} "
           f"with quantity {inventory[least_abu]}")
 
-    inventory["magic_cat"] = 1
+    inventory["magic_cat"] = 42
     print(f"Updated inventory: {inventory}")
