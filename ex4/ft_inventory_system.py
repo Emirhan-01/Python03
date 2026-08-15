@@ -36,10 +36,10 @@ if inventory:
     least_abu = min(inventory, key=inventory.__getitem__)
 
     print(f"Item most abundant: {most_abu} "
-         f"with quantity {inventory[most_abu]}")
+          f"with quantity {inventory[most_abu]}")
 
     print(f"Item least abundant: {least_abu} "
-         f"with quantity {inventory[least_abu]}")
+          f"with quantity {inventory[least_abu]}")
 
     inventory["magic_cat"] = 1
     print(f"Updated inventory: {inventory}")
