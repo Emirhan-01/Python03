@@ -5,11 +5,17 @@ import random
 Event = tuple[str, str]
 
 
-def gen_event() -> Generator[Event, None, None]:
-
+def gen_event() -> Generator[Event, int , None]:
+    count = 0
     players = ["alice", "bob", "charlie", "dylan"]
     actions = ["run", "eat", "sleep", "grab", "move",
                "swim", "climb", "release", "use"]
+
+    counter = yield count
+    for i in range(count):
+        player = random.choice(players)
+        action = random.choice(actions)
+        print(f"Event {i}: Player {player} did action {action}")
 
     while True:
         player = random.choice(players)
@@ -27,11 +33,11 @@ def consume_event(events_list: list[Event]) -> Generator[Event, None, None]:
 def main() -> None:
     print("=== Game Data Stream Processor ===")
 
-    stream = gen_event()
+    stream = gen_event().send(1000000)
 
-    for i in range(1000000):
-        player, action = next(stream)
-        print(f"Event {i}: Player {player} did action {action}")
+#    for i in range(1000000):
+#        player, action = next(stream)
+#        print(f"Event {i}: Player {player} did action {action}")
 
     events_10: list[Event] = []
     for _ in range(10):

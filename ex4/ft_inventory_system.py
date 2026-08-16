@@ -6,11 +6,11 @@ arguments: list[str] = argv[1:]
 inventory: dict[str, int] = {}
 
 for arg in arguments:
-    if ":" not in arg:
+    try:
+        key, value = arg.split(":")
+    except:
         print(f"Error - invalid parameter '{arg}'")
         continue
-
-    key, value = arg.split(":", 1)
 
     if key in inventory:
         print(f"Redundant item '{key}' - discarding")
