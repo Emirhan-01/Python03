@@ -8,7 +8,7 @@ inventory: dict[str, int] = {}
 for arg in arguments:
     try:
         key, value = arg.split(":")
-    except:
+    except Exception:
         print(f"Error - invalid parameter '{arg}'")
         continue
 
