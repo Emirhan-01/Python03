@@ -39,7 +39,7 @@ def main() -> None:
         print(f"Distance between the 2 sets of coordinates: "
               f"{round(dis_btween, 4)}")
     except EOFError:
-        print("\n\nProgram ended... ")
+        print("\n--> Program aborted... ")
 
 
 if __name__ == "__main__":
