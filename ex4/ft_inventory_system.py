@@ -17,8 +17,8 @@ for arg in arguments:
         print(f">>> \033[4mError - invalid parameter '{arg}'\033[0m\n")
         continue
 
-#    if not key:
-#        continue
+    if not key:
+        continue
 
     if key in inventory:
         print(f">> Redundant item '\033[4m{key}\033[0m' - discarding\n")
@@ -32,6 +32,9 @@ for arg in arguments:
     except ValueError as e:
         print(f">>> Quantity \033[4merror\033[0m for '{key}':"
               f" \033[4m{e}\033[0m\n")
+
+if not inventory:
+    raise SystemExit("No valid inventory items to process. Exiting.")
 
 print(f">> Got inventory:\n{inventory}\n")
 print(f">> Item list:\n{list(inventory.keys())}\n")
