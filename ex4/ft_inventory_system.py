@@ -24,7 +24,7 @@ for arg in arguments:
     try:
         qty = int(value)
         if qty <= 0:
-            raise ValueError("quantity must be positive")
+            raise ValueError("quantity must be greater than zero")
         inventory[key] = qty
     except ValueError as e:
         print(f">>> Quantity \033[4merror\033[0m for '{key}':"

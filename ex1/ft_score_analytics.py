@@ -9,6 +9,8 @@ invalid_params = []
 for arg in no_zero:
     try:
         sc = int(arg)
+        if sc < 0:
+            raise SystemExit("Enter a valid score.")
         scores.append(sc)
 
     except ValueError:
