@@ -2,6 +2,11 @@ from sys import argv
 
 print("\n=== Inventory System Analysis ===\n")
 
+if len(argv) == 1:
+    print("No arguments provided!")
+    raise SystemExit("Usage: python3 ft_inventory_system.py "
+                     "sword:1 potion:5 ...")
+
 arguments: list[str] = argv[1:]
 inventory: dict[str, int] = {}
 
@@ -17,9 +22,13 @@ for arg in arguments:
         continue
 
     try:
-        inventory[key] = int(value)
+        qty = int(value)
+        if qty <= 0:
+            raise ValueError("quantity must be positive")
+        inventory[key] = qty
     except ValueError as e:
-        print(f">>> Quantity \033[4merror\033[0m for '{key}':{e}\n")
+        print(f">>> Quantity \033[4merror\033[0m for '{key}':"
+              f" \033[4m{e}\033[0m\n")
 
 print(f">> Got inventory:\n{inventory}\n")
 print(f">> Item list:\n{list(inventory.keys())}\n")

@@ -12,34 +12,36 @@ def gen_player_ach() -> set[str]:
     return set(random.sample(list(achievement), i))
 
 
-players: dict[str, set[str]] = {
-    "Alice": gen_player_ach(),
-    "Bob": gen_player_ach(),
-    "Charlie": gen_player_ach(),
-    "Dylan": gen_player_ach()}
+player_names: list[str] = ["Alice", "Bob", "Charlie", "Dylan"]
+player_achs: list[set[str]] = [
+    gen_player_ach(),
+    gen_player_ach(),
+    gen_player_ach(),
+    gen_player_ach()]
 
-all_dist: set[str] = set.union(*players.values())
-common: set[str] = set.intersection(*players.values())
-player_names = list(players.keys())
+all_dist: set[str] = set.union(*player_achs)
+common: set[str] = set.intersection(*player_achs)
 
 
 def has_ach(name: str) -> set[str]:
+    idx = player_names.index(name)
     other_ach: set[str] = set()
-    for p_name, ach in players.items():
-        if p_name != name:
-            other_ach.update(ach)
-    return players[name].difference(other_ach)
+    for i in range(len(player_names)):
+        if i != idx:
+            other_ach = other_ach.union(player_achs[i])
+    return player_achs[idx].difference(other_ach)
 
 
 def missing(name: str) -> set[str]:
-    return all_dist.difference(players[name])
+    idx = player_names.index(name)
+    return all_dist.difference(player_achs[idx])
 
 
 def printer(piece: int) -> None:
     for _ in range(len(player_names)):
         name = str(player_names[_])
         if piece == 0:
-            print(f"==> \033[4mPlayer {name}\033[0m: {players[name]}\n")
+            print(f"==> \033[4mPlayer {name}\033[0m: {player_achs[_]}\n")
         elif piece == 1:
             print(f"--> Only {name} has: {has_ach(name)}")
         elif piece == 2:
