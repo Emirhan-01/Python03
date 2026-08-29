@@ -1,6 +1,5 @@
 from sys import argv
 
-
 print("\n=== Player Score Analytics ===\n")
 no_zero = argv[1:]
 scores = []

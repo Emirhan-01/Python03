@@ -1,6 +1,5 @@
 import random
 
-
 achievement = ['Crafting Genius', 'World Savior', 'Maste Explorer',
                'Collector Supreme', 'Untouchable', 'Boss Slayer',
                'Strategist', 'Unstoppable', 'Speed Runner', 'Survivor',

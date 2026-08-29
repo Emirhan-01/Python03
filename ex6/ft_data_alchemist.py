@@ -1,6 +1,5 @@
 import random
 
-
 raw_list = ['Alice', 'bob', 'Charlie', 'dylan',
             'Emma', 'Gregory', 'john', 'kevin', 'Liam']
 

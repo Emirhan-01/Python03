@@ -1,7 +1,6 @@
 from typing import Generator
 import random
 
-
 Event = tuple[str, str]
 
 
