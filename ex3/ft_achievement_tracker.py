@@ -39,19 +39,19 @@ def printer(piece: int) -> None:
     for _ in range(len(player_names)):
         name = str(player_names[_])
         if piece == 0:
-            print(f"Player {name}: {players[name]}")
+            print(f"==> \033[4mPlayer {name}\033[0m: {players[name]}\n")
         elif piece == 1:
-            print(f"Only {name} has: {has_ach(name)}")
+            print(f"--> Only {name} has: {has_ach(name)}")
         elif piece == 2:
-            print(f"{name} is missing: {missing(name)}")
+            print(f"==> \033[4m{name}\033[0m is missing: {missing(name)}\n")
 
 
 if __name__ == "__main__":
     print("=== Achievement Tracker System ===\n")
 
     printer(0)
-    print(f"\nAll distinct achievements: {all_dist}\n")
-    print(f"Common achievements: {common}\n")
+    print(f"\n>>> All distinct achievements:\n{all_dist}\n")
+    print(f">>> Common achievements: {common}\n")
     printer(1)
     print("")
     printer(2)

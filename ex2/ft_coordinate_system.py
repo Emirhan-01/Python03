@@ -30,14 +30,14 @@ def main() -> None:
         x1, y1, z1 = get_player_pos()
         print(f"Got a first tuple: ({x1}, {y1}, {z1})")
         print(f"It includes: X={x1}, Y={y1}, Z={z1}")
-        dis_center: float = sqrt(x1**2 + y1**2 + z1**2)
-        print(f"Distance to center: {round(dis_center, 4)}")
+        first_point: float = sqrt(x1**2 + y1**2 + z1**2)
+        print(f"Distance to center: {round(first_point, 4)}")
 
         print("\nGet a second set of coordinates")
         x2, y2, z2 = get_player_pos()
-        dis_btween: float = sqrt((x2-x1)**2 + (y2-y1)**2 + (z2-z1)**2)
+        sec_point: float = sqrt((x2-x1)**2 + (y2-y1)**2 + (z2-z1)**2)
         print(f"Distance between the 2 sets of coordinates: "
-              f"{round(dis_btween, 4)}")
+              f"{round(sec_point, 4)}")
     except EOFError:
         print("\n--> Program aborted... ")
 

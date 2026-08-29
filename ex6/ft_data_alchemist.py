@@ -13,10 +13,10 @@ average = round(sum(scores.values()) / len(scores), 2)
 high_scr: dict[str, int] = {
     name: score for name, score in scores.items() if score > average}
 
-print("=== Game Data Alchemist ===\n")
-print(f"Initial list of players: {raw_list}")
-print(f"New list with all names capitalized: {cap_list}")
-print(f"New list of capitalized names only: {less_list}")
-print(f"Score dict: {scores}")
-print(f"Score average is {average}")
-print(f"High scores: {high_scr}")
+print("\n=== Game Data Alchemist ===\n")
+print(f">>> Initial list of players:\n{raw_list}\n")
+print(f">>> New list with all names capitalized:\n{cap_list}\n")
+print(f">>> New list of capitalized names only:\n{less_list}\n")
+print(f">>> Score dict:\n{scores}\n")
+print(f">>> Score average is \033[4m{average}\033[0m\n")
+print(f">>> High scores:\n{high_scr}")

@@ -1,7 +1,7 @@
 from sys import argv
 
 
-print("=== Player Score Analytics ===")
+print("=== Player Score Analytics ===\n")
 no_zero = argv[1:]
 scores = []
 invalid_params = []
@@ -22,10 +22,10 @@ if len(scores) == 0:
     print("No scores provided. Usage: python3 ft_score_analytics.py "
           "<score1> <score2> ...")
 else:
-    print(f"Scores processed: {scores}")
-    print(f"Total players: {len(scores)}")
-    print(f"Total scores: {sum(scores)}")
-    print(f"Average score: {sum(scores) / len(scores)}")
-    print(f"High score: {max(scores)}")
-    print(f"Low score: {min(scores)}")
-    print(f"Score range: {max(scores) - min(scores)}")
+    print(f"--> Scores processed: {scores}")
+    print(f"--> Total players: => {len(scores)} <=")
+    print(f"--> Total scores: => {sum(scores)} <=")
+    print(f"--> Average score: => {round(sum(scores) / len(scores), 1)} <=")
+    print(f"--> High score: => {max(scores)} <=")
+    print(f"--> Low score: => {min(scores)} <=")
+    print(f"--> Score range: => {max(scores) - min(scores)} <=")

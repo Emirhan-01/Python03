@@ -28,7 +28,6 @@ def main() -> None:
     print("=== Game Data Stream Processor ===")
 
     stream = gen_event()
-
     for i in range(1000):
         player, action = next(stream)
         print(f"Event {i}: Player {player} did action {action}")
@@ -37,11 +36,11 @@ def main() -> None:
     for _ in range(10):
         events_10.append(next(stream))
 
-    print(f"Built list of 10 events: {events_10}")
+    print(f"\n>>> Built list of 10 events:\n{events_10}\n")
 
     for event in consume_event(events_10):
-        print(f"Got event from list: {event}")
-        print(f"Remains in list: {events_10}")
+        print(f"--> Got event from list: {event}\n")
+        print(f"--> Remains in list: {events_10}\n")
 
 
 if __name__ == "__main__":
