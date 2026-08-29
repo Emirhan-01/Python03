@@ -17,6 +17,9 @@ for arg in arguments:
         print(f">>> \033[4mError - invalid parameter '{arg}'\033[0m\n")
         continue
 
+#    if not key:
+#        continue
+
     if key in inventory:
         print(f">> Redundant item '\033[4m{key}\033[0m' - discarding\n")
         continue
