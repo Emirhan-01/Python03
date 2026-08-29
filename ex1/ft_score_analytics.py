@@ -1,7 +1,7 @@
 from sys import argv
 
 
-print("=== Player Score Analytics ===\n")
+print("\n=== Player Score Analytics ===\n")
 no_zero = argv[1:]
 scores = []
 invalid_params = []
