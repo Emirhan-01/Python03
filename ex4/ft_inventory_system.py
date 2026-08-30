@@ -3,7 +3,7 @@ from sys import argv
 print("\n=== Inventory System Analysis ===\n")
 
 if len(argv) == 1:
-    print("No arguments provided!")
+    print("\033[4mNo arguments provided!\033[0m\n")
     raise SystemExit("Usage: python3 ft_inventory_system.py "
                      "sword:1 potion:5 ...")
 
@@ -34,7 +34,10 @@ for arg in arguments:
               f" \033[4m{e}\033[0m\n")
 
 if not inventory:
-    raise SystemExit("No valid inventory items to process. Exiting.")
+    print(f">>> \033[4mError - invalid parameter '{arg}'\033[0m\n")
+    raise SystemExit("\033[4mNo valid inventory items to process!\033[0m\n"
+                     "\nUsage: python3 ft_inventory_system.py "
+                     "sword:1 potion:5 ...")
 
 print(f">> Got inventory:\n{inventory}\n")
 print(f">> Item list:\n{list(inventory.keys())}\n")
