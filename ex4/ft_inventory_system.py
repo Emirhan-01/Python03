@@ -17,7 +17,8 @@ for arg in arguments:
         print(f">>> \033[4mError - invalid parameter '{arg}'\033[0m\n")
         continue
 
-    if not key:
+    if not key and value:
+        print(f">>> \033[4mError - invalid parameter '{arg}'\033[0m\n")
         continue
 
     if key in inventory:
@@ -34,7 +35,6 @@ for arg in arguments:
               f" \033[4m{e}\033[0m\n")
 
 if not inventory:
-    print(f">>> \033[4mError - invalid parameter '{arg}'\033[0m\n")
     raise SystemExit("\033[4mNo valid inventory items to process!\033[0m\n"
                      "\nUsage: python3 ft_inventory_system.py "
                      "sword:1 potion:5 ...")
